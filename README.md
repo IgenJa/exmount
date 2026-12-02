@@ -4,6 +4,19 @@ Nyilvános weboldal, edzésnyilvántartás és online jelentkezési rendszer. A 
 
 A rendszer közös tárhelyen, FTP-feltöltéssel és phpMyAdmin-importtal telepíthető. Nem kell hozzá Node.js, Docker, SSH vagy háttérfolyamat.
 
+## GitHub és Vercel
+
+Töltse fel a módosított projektet a GitHub-tárolóba úgy, hogy a `vercel.json`, az `api/` és a `scripts/` a projekt gyökerébe kerüljön. A helyi `config/config.php` fájlt hagyja ki. A Vercelben az új commitból indítson telepítést. Az adatbázis beállításáig a főcímen a síiskola logója és nyitóképe jelenik meg.
+
+### A teljes oldal egyszeri beállítása
+
+1. Készítsen elő Vercelről elérhető MySQL- vagy MariaDB-adatbázist. **Kizárólag új, üres adatbázisba** importálja a `database/install.sql` fájlt, mert az meglévő táblákat töröl. Már működő Exmount-adatbázisnál ezt a lépést hagyja ki. Mindkét esetben importálja a `database/vercel.sql` fájlt is.
+2. A Vercel projekt **Settings → Environment Variables** részében a Production környezethez adja meg a `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` adatokat. Eltérő portnál állítsa be a `DB_PORT` értékét is. TLS-kapcsolathoz a `DB_SSL_CA` a szolgáltató CA-tanúsítványának fájlútvonala a futtatókörnyezetben.
+3. Az `APP_URL` legyen az oldal teljes HTTPS-címe. Az `APP_KEY` friss telepítésnél hosszú véletlen titok, meglévő adatbázisnál a korábbi `app_key`. Első adminfiók létrehozásához állítson be egy külön véletlen `SETUP_TOKEN` értéket.
+4. Indítson új deployt. Friss adatbázisnál nyissa meg a `/telepites.php` oldalt, adja meg a telepítési kulcsot, és hozza létre az első adminfiókot. Meglévő adminfiókkal a `/belepes.php` oldalon léphet be.
+
+A Vercelen a munkamenetek és az új képfeltöltések a MySQL-adatbázisba kerülnek. Az e-mailes visszaigazolásokhoz az adminisztráció Beállítások oldalán adja meg az SMTP-szolgáltató adatait.
+
 ## Technikai követelmények
 
 - PHP 8.0 vagy újabb, javasolt a 8.1–8.3

@@ -11,14 +11,25 @@ ini_set('default_charset', 'UTF-8');
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
-$storageDir = ROOT_PATH . '/storage';
-if (!is_dir($storageDir)) {
-    @mkdir($storageDir, 0755, true);
+if (defined('EXMOUNT_VERCEL')) {
+    $GLOBALS['exmount_config'] = [
+        'db_host' => getenv('DB_HOST'),
+        'db_port' => (int) (getenv('DB_PORT') ?: 3306),
+        'db_name' => getenv('DB_NAME'),
+        'db_user' => getenv('DB_USER'),
+        'db_pass' => (string) getenv('DB_PASS'),
+        'app_key' => getenv('APP_KEY'),
+        'app_url' => rtrim(getenv('APP_URL') ?: 'https://' . getenv('VERCEL_URL'), '/'),
+    ];
+} else {
+    $storageDir = ROOT_PATH . '/storage';
+    if (!is_dir($storageDir)) {
+        @mkdir($storageDir, 0755, true);
+    }
+    ini_set('error_log', $storageDir . '/php-error.log');
+    $configFile = ROOT_PATH . '/config/config.php';
+    $GLOBALS['exmount_config'] = is_file($configFile) ? require $configFile : null;
 }
-ini_set('error_log', $storageDir . '/php-error.log');
-
-$configFile = ROOT_PATH . '/config/config.php';
-$GLOBALS['exmount_config'] = is_file($configFile) ? require $configFile : null;
 
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/database.php';
@@ -46,6 +57,12 @@ if (PHP_SAPI !== 'cli') {
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+    if (defined('EXMOUNT_VERCEL')) {
+        require_once __DIR__ . '/vercel-session.php';
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '100');
+        session_set_save_handler(new VercelSession(db()), true);
+    }
     session_start();
 
     if (!empty($_SESSION['last_activity']) && (time() - (int) $_SESSION['last_activity']) > 28800) {

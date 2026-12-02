@@ -15,13 +15,18 @@ function db(): PDO
         throw new AppException('A rendszer még nincs telepítve. Nyissa meg a telepites.php oldalt.');
     }
     $config = $GLOBALS['exmount_config'];
-    $dsn = 'mysql:host=' . $config['db_host'] . ';dbname=' . $config['db_name'] . ';charset=utf8mb4';
+    $dsn = 'mysql:host=' . $config['db_host'] . ';port=' . (int) ($config['db_port'] ?? 3306) . ';dbname=' . $config['db_name'] . ';charset=utf8mb4';
     try {
-        $pdo = new PDO($dsn, (string) $config['db_user'], (string) $config['db_pass'], [
+        $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        ];
+        if (defined('EXMOUNT_VERCEL') && getenv('DB_SSL_CA')) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = getenv('DB_SSL_CA');
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+        }
+        $pdo = new PDO($dsn, (string) $config['db_user'], (string) $config['db_pass'], $options);
         $offset = (new DateTime('now', app_timezone()))->format('P');
         $pdo->exec('SET NAMES utf8mb4 COLLATE utf8mb4_hungarian_ci');
         $pdo->exec('SET time_zone = ' . $pdo->quote($offset));

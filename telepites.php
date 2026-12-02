@@ -23,7 +23,9 @@ function installer_connect(array $config, bool $withDatabase): PDO
 $extensions = ['pdo_mysql', 'mbstring', 'openssl', 'fileinfo', 'session'];
 $error = '';
 $step = 'config';
-if (is_array($GLOBALS['exmount_config'] ?? null)) {
+if (defined('EXMOUNT_VERCEL')) {
+    $step = 'admin';
+} elseif (is_array($GLOBALS['exmount_config'] ?? null)) {
     $step = 'schema';
     try {
         $pdo = installer_connect($GLOBALS['exmount_config'], true);
@@ -42,6 +44,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     try {
         csrf_verify();
         $postedStep = (string) ($_POST['step'] ?? '');
+        if (defined('EXMOUNT_VERCEL')) {
+            $token = getenv('SETUP_TOKEN');
+            if ($postedStep !== 'admin' || !$token || !hash_equals($token, (string) ($_POST['setup_token'] ?? ''))) {
+                throw new AppException('Érvénytelen telepítési kulcs.');
+            }
+            db_transaction(static function (PDO $pdo): void {
+                $pdo->query("SELECT setting_key FROM site_settings WHERE setting_key = 'mail_from_name' FOR UPDATE")->fetch();
+                if (app_installed()) {
+                    throw new AppException('A telepítés már megtörtént.');
+                }
+                create_staff_user('admin', (string) $_POST['full_name'], (string) $_POST['email'], (string) $_POST['password'], null);
+            });
+            redirect('belepes.php');
+        }
         if ($postedStep === 'config') {
             $config = [
                 'db_host' => trim((string) ($_POST['db_host'] ?? 'localhost')),
@@ -143,6 +159,9 @@ header('X-Robots-Tag: noindex, nofollow');
             <form class="form-panel stack" method="post">
                 <?= csrf_field() ?>
                 <input type="hidden" name="step" value="admin">
+                <?php if (defined('EXMOUNT_VERCEL')): ?>
+                    <label class="field"><span>Telepítési kulcs (SETUP_TOKEN)</span><input type="password" name="setup_token" required></label>
+                <?php endif; ?>
                 <label class="field"><span>Adminisztrátor neve</span><input name="full_name" required></label>
                 <label class="field"><span>E-mail cím</span><input type="email" name="email" required></label>
                 <label class="field"><span>Jelszó</span><input type="password" name="password" required></label>

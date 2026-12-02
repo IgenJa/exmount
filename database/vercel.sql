@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS vercel_sessions (
+    id VARBINARY(128) PRIMARY KEY,
+    data MEDIUMBLOB NOT NULL,
+    expires_at BIGINT UNSIGNED NOT NULL,
+    INDEX (expires_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS vercel_uploads (
+    path VARCHAR(120) CHARACTER SET ascii PRIMARY KEY,
+    image_data MEDIUMBLOB NOT NULL
+) ENGINE=InnoDB;

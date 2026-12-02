@@ -39,6 +39,9 @@ function sql_now(): string
 
 function app_installed(): bool
 {
+    if (defined('EXMOUNT_VERCEL')) {
+        return (bool) db()->query("SELECT 1 FROM users WHERE role = 'admin' LIMIT 1")->fetchColumn();
+    }
     return is_file(ROOT_PATH . '/storage/installed.lock') && is_array($GLOBALS['exmount_config'] ?? null);
 }
 
@@ -551,7 +554,11 @@ function log_exception(Throwable $exception): void
 {
     $line = date('Y-m-d H:i:s') . ' ' . $exception::class . ' ' . $exception->getMessage()
         . ' in ' . $exception->getFile() . ':' . $exception->getLine() . PHP_EOL;
-    @file_put_contents(ROOT_PATH . '/storage/php-error.log', $line, FILE_APPEND);
+    if (defined('EXMOUNT_VERCEL')) {
+        error_log($line);
+    } else {
+        @file_put_contents(ROOT_PATH . '/storage/php-error.log', $line, FILE_APPEND);
+    }
 }
 
 function password_is_strong(string $password): bool

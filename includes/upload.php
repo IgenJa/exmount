@@ -35,11 +35,20 @@ function store_upload(array $file, string $subdir): string
     if (!$info || !isset($types[$info[2]])) {
         throw new AppException('Csak JPG, PNG, WEBP vagy GIF kép tölthető fel.');
     }
+    $filename = bin2hex(random_bytes(16)) . '.' . $types[$info[2]];
+    $relative = 'uploads/' . $subdir . '/' . $filename;
+    if (defined('EXMOUNT_VERCEL')) {
+        $bytes = file_get_contents($tmp);
+        if ($bytes === false) {
+            throw new AppException('A kép nem olvasható.');
+        }
+        db()->prepare('INSERT INTO vercel_uploads (path, image_data) VALUES (?, ?)')->execute([$relative, $bytes]);
+        return $relative;
+    }
     $directory = ROOT_PATH . '/uploads/' . $subdir;
     if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
         throw new AppException('A feltöltési mappa nem hozható létre.');
     }
-    $filename = bin2hex(random_bytes(16)) . '.' . $types[$info[2]];
     $destination = $directory . '/' . $filename;
     if (!move_uploaded_file($tmp, $destination)) {
         throw new AppException('A fájl mentése sikertelen.');
@@ -56,6 +65,10 @@ function delete_managed_upload(?string $relativePath): void
         return;
     }
     $full = ROOT_PATH . '/' . $relativePath;
+    if (defined('EXMOUNT_VERCEL')) {
+        db()->prepare('DELETE FROM vercel_uploads WHERE path = ?')->execute([$relativePath]);
+        return;
+    }
     if (is_file($full)) {
         @unlink($full);
     }

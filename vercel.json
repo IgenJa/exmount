@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/vercel-assets.mjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.php": { "runtime": "vercel-php@0.9.0" }
+  },
+  "routes": [
+    { "src": "/(assets/[^.]+\\.(css|js|png|jpg)|robots\\.txt|logo\\.png|pulcsi\\.jpg)$", "dest": "/$1" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}
