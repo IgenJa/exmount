@@ -1,0 +1,26 @@
+@media (max-width: 980px) {
+    .hero, .split, .detail-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+    .hero-photo { min-height: 280px; }
+    .hero-photo img { position: static; height: 280px; }
+    .benefit-grid, .people-grid, .stats { grid-template-columns: 1fr 1fr; }
+    .session-row, .program-row { grid-template-columns: 1fr; }
+    .program-row img { width: 100%; height: 160px; }
+    .session-side { align-items: flex-start; }
+    .filters, .two-col { grid-template-columns: 1fr 1fr; }
+    .week-grid { grid-template-columns: 1fr; }
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .sidebar.is-open { display: block; }
+    .site-admin .nav-toggle { display: inline-block; }
+}
+@media (max-width: 720px) {
+    .nav-toggle { display: inline-block; }
+    .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: white; flex-direction: column; align-items: stretch; padding: 0.4rem 1.1rem 0.9rem; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(28, 22, 18, 0.06); }
+    .site-nav.is-open { display: flex; }
+    .header-inner { position: relative; }
+    .benefit-grid, .people-grid, .stats, .filters, .two-col { grid-template-columns: 1fr; }
+    .calendar thead { display: none; }
+    .calendar, .calendar tbody, .calendar tr, .calendar td { display: block; width: 100%; }
+    .calendar td { min-height: 0; }
+    .hero-copy { padding: 2rem 1rem; }
+}

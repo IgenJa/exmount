@@ -1,0 +1,18 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /oktato/
+Disallow: /actions/
+Disallow: /belepes.php
+Disallow: /kijelentkezes.php
+Disallow: /lemondas.php
+Disallow: /visszaigazolas.php
+Disallow: /jelentkezes.php
+Disallow: /program-jelentkezes.php
+Disallow: /telepites.php
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /storage/
+Disallow: /tests/
+
+Sitemap: https://exmount.hu/sitemap.php
