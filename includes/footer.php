@@ -34,7 +34,9 @@ $address = content('contact_address');
             <p><a href="<?= e(url('edzesek.php')) ?>">Edzések</a></p>
             <p><a href="<?= e(url('arlista.php')) ?>">Árlista</a></p>
             <p><a href="<?= e(url('adatkezeles.php')) ?>">Adatkezelési tájékoztató</a></p>
-            <p><a href="<?= e(url('belepes.php')) ?>">Munkatársi belépés</a></p>
+            <?php if (!defined('EXMOUNT_PUBLIC_PREVIEW')): ?>
+                <p><a href="<?= e(url('belepes.php')) ?>">Munkatársi belépés</a></p>
+            <?php endif; ?>
         </div>
     </div>
     <p class="footer-note">© <?= e(now_local()->format('Y')) ?> Exmount Síiskola</p>

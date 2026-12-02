@@ -6,7 +6,7 @@ A rendszer közös tárhelyen, FTP-feltöltéssel és phpMyAdmin-importtal telep
 
 ## GitHub és Vercel
 
-Töltse fel a módosított projektet a GitHub-tárolóba úgy, hogy a `vercel.json`, az `api/` és a `scripts/` a projekt gyökerébe kerüljön. A helyi `config/config.php` fájlt hagyja ki. A Vercelben az új commitból indítson telepítést. Az adatbázis beállításáig a főcímen a síiskola logója és nyitóképe jelenik meg.
+Töltse fel a projektet a GitHub-tárolóba úgy, hogy a `vercel.json`, az `api/` és a `scripts/` a projekt gyökerébe kerüljön. A helyi `config/config.php` fájlt hagyja ki. A Vercelben az új commitból indítson telepítést. A Node.js verziója a projektben 22.x. A Vercel Settings → Build and Deployment → Node.js Version mezőben is ezt válassza. Külső adatbázis nélkül a nyilvános oldalak a mellékelt `database/public-preview.sqlite` fájlból olvasnak. A jelentkezés, a kapcsolatfelvételi űrlap és a munkatársi felület a MySQL beállítása után érhető el.
 
 ### A teljes oldal egyszeri beállítása
 

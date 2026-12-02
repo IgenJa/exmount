@@ -39,6 +39,9 @@ require __DIR__ . '/includes/header.php';
                 <iframe class="map-frame" src="<?= e($map) ?>" title="Térkép" loading="lazy"></iframe>
             <?php endif; ?>
         </div>
+        <?php if (defined('EXMOUNT_PUBLIC_PREVIEW')): ?>
+            <p>Az online üzenetküldés jelenleg szünetel.</p>
+        <?php else: ?>
         <form class="form-panel stack" method="post" action="<?= e(url('actions/contact.php')) ?>">
             <?= csrf_field() ?>
             <h2>Üzenet</h2>
@@ -51,6 +54,7 @@ require __DIR__ . '/includes/header.php';
             <label class="check"><input type="checkbox" name="privacy" value="1" required <?= checked_if(old('privacy')) ?>> Elfogadom az <a href="<?= e(url('adatkezeles.php')) ?>">adatkezelési tájékoztatót</a>.</label>
             <button type="submit">Üzenet elküldése</button>
         </form>
+        <?php endif; ?>
     </div>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

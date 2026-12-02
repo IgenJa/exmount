@@ -11,7 +11,9 @@ require __DIR__ . '/includes/header.php';
 <section class="section">
     <div class="wrap">
         <h1>Árlista</h1>
-        <p class="help">A díjak helykitöltők, amíg az üzemeltető meg nem adja a valós árakat.</p>
+        <?php if (!defined('EXMOUNT_PUBLIC_PREVIEW')): ?>
+            <p class="help">A díjak helykitöltők, amíg az üzemeltető meg nem adja a valós árakat.</p>
+        <?php endif; ?>
         <?php if ($categories === []): ?>
             <p class="empty">Az árlista jelenleg üres.</p>
         <?php endif; ?>

@@ -11,6 +11,14 @@ function db(): PDO
     if ($pdo instanceof PDO) {
         return $pdo;
     }
+    if (defined('EXMOUNT_PUBLIC_PREVIEW')) {
+        $pdo = new PDO('sqlite:' . ROOT_PATH . '/database/public-preview.sqlite', null, null, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+        $pdo->exec('PRAGMA query_only = ON');
+        return $pdo;
+    }
     if (!is_array($GLOBALS['exmount_config'] ?? null)) {
         throw new AppException('A rendszer még nincs telepítve. Nyissa meg a telepites.php oldalt.');
     }

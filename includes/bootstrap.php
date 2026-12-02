@@ -46,7 +46,7 @@ require_once __DIR__ . '/registrations.php';
 require_once __DIR__ . '/calendar.php';
 require_once __DIR__ . '/ui.php';
 
-if (PHP_SAPI !== 'cli') {
+if (PHP_SAPI !== 'cli' && !defined('EXMOUNT_PUBLIC_PREVIEW')) {
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (isset($_SERVER['SERVER_PORT']) && (string) $_SERVER['SERVER_PORT'] === '443');
     session_name('EXMOUNTSESSID');
@@ -75,6 +75,8 @@ if (PHP_SAPI !== 'cli') {
         $_SESSION['regenerated_at'] = time();
     }
 
+}
+if (PHP_SAPI !== 'cli') {
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
     header('Referrer-Policy: strict-origin-when-cross-origin');

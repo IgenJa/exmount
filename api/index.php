@@ -23,11 +23,14 @@ $_SERVER['SCRIPT_NAME'] = $path;
 header('Cache-Control: private, no-store');
 header('X-Content-Type-Options: nosniff');
 if (!getenv('DB_HOST') || !getenv('DB_NAME') || !getenv('DB_USER') || !getenv('APP_KEY')) {
-    $home = $path === '/index.php' && in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true);
-    http_response_code($home ? 200 : 503);
-    header('Content-Type: text/html; charset=UTF-8');
-    require $root . '/includes/vercel-welcome.php';
-    exit;
+    $publicPages = ['/index.php', '/edzesek.php', '/arlista.php', '/rolunk.php', '/gyik.php', '/kapcsolat.php', '/adatkezeles.php'];
+    if (!in_array($path, $publicPages, true) || !in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true)) {
+        http_response_code(503);
+        header('Content-Type: text/html; charset=UTF-8');
+        require $root . '/includes/vercel-welcome.php';
+        exit;
+    }
+    define('EXMOUNT_PUBLIC_PREVIEW', true);
 }
 if ($upload) {
     require $root . '/includes/bootstrap.php';

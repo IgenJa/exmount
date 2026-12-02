@@ -65,7 +65,7 @@ require __DIR__ . '/includes/header.php';
     <div class="wrap">
         <h2>Oktatók</h2>
         <?php if ($instructors === []): ?>
-            <p class="empty">Jelenleg nincs nyilvánosan megjelenített oktató. A bemutatkozások az adminisztrációs felületen kapcsolhatók be.</p>
+            <p class="empty">Jelenleg nincs közzétett oktatói bemutatkozás.</p>
         <?php else: ?>
             <div class="people-grid">
                 <?php foreach ($instructors as $person): ?>
@@ -81,6 +81,7 @@ require __DIR__ . '/includes/header.php';
         <?php endif; ?>
     </div>
 </section>
+<?php if (content('benefit_1_title') !== '' || !defined('EXMOUNT_PUBLIC_PREVIEW')): ?>
 <section class="section">
     <div class="wrap">
         <h2>Miért érdemes jönni</h2>
@@ -94,6 +95,7 @@ require __DIR__ . '/includes/header.php';
         </div>
     </div>
 </section>
+<?php endif; ?>
 <section class="section section-plain">
     <div class="wrap prose">
         <h2>Kapcsolat</h2>

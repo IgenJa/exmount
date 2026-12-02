@@ -39,6 +39,9 @@ function sql_now(): string
 
 function app_installed(): bool
 {
+    if (defined('EXMOUNT_PUBLIC_PREVIEW')) {
+        return true;
+    }
     if (defined('EXMOUNT_VERCEL')) {
         return (bool) db()->query("SELECT 1 FROM users WHERE role = 'admin' LIMIT 1")->fetchColumn();
     }
